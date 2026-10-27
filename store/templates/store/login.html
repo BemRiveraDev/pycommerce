@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PyCommerce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%); color: #e0e0e0; min-height: 100vh; }
+        .card { background-color: #2b2b2b; border: 1px solid #444; color: #e0e0e0; }
+        h3 { color: #4B8BBE; font-weight: bold; }
+        .form-control { background-color: #333; border: 1px solid #555; color: #fff; }
+        .form-control:focus { background-color: #333; color: #fff; border-color: #4B8BBE; box-shadow: 0 0 0 0.25rem rgba(75, 139, 190, 0.25); }
+        .btn-login { background-color: #306998; border-color: #306998; color: white; }
+        .btn-login:hover { background-color: #4B8BBE; border-color: #4B8BBE; }
+        a { color: #4B8BBE; }
+        a:hover { color: #7bb5e0; }
+        .text-muted { color: #aaaaaa !important; }
+        .alert-danger { background-color: #442222; border-color: #662222; color: #ffcccc; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h3 class="text-center mb-4">Welcome Back</h3>
+
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            {% if form.errors %}
+                                <div class="alert alert-danger">
+                                    Invalid username or password. Please try again.
+                                </div>
+                            {% endif %}
+
+                            <div class="mb-3">
+                                <label for="id_username" class="form-label">Username</label>
+                                <input type="text" name="username" class="form-control" id="id_username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="id_password" class="form-label">Password</label>
+                                <input type="password" name="password" class="form-control" id="id_password" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-login w-100 mb-3">Login</button>
+                        </form>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <a href="/" class="text-decoration-none">Back to Store</a>
+                            <a href="{% url 'register' %}" class="text-decoration-none">Create an account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-muted mt-5 mb-3">
+        <hr class="w-25 mx-auto" style="border-color: #444;">
+        <p>&copy; 2026 PyCommerce. All rights reserved.</p>
+    </footer>
+</body>
+</html>

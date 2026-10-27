@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%); color: #e0e0e0; min-height: 100vh; }
+        .navbar { background-color: #111111 !important; border-bottom: 2px solid #306998; }
+        .navbar-brand { color: #4B8BBE !important; font-weight: bold; font-size: 1.5rem; }
+        .card { background-color: #2b2b2b; border: 1px solid #444; color: #e0e0e0; }
+        .table { color: #e0e0e0; border-color: #444; }
+        .table-hover tbody tr:hover { color: #fff; background-color: rgba(75, 139, 190, 0.2); }
+        .table th { border-color: #444; }
+        .table td { border-color: #444; }
+        h2, h4 { color: #4B8BBE; }
+        .btn-checkout { background-color: #306998; border-color: #306998; color: white; }
+        .btn-checkout:hover { background-color: #4B8BBE; border-color: #4B8BBE; }
+        .text-muted { color: #aaaaaa !important; }
+        hr { border-color: #444; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #1e1e1e; }
+        ::-webkit-scrollbar-thumb { background: #4B8BBE; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">PyCommerce</a>
+            <a href="/" class="btn btn-outline-light">Back to Store</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-4">Your Shopping Cart</h2>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td>${{ item.product.calculated_price|floatformat:2 }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>${{ item.subtotal|floatformat:2 }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">Your cart is empty.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4>Total: <span style="color: #4B8BBE;">${{ total|floatformat:2 }}</span></h4>
+                    <a href="{% url 'checkout' %}" class="btn btn-checkout btn-lg">Proceed to Checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-muted mt-5 mb-3">
+        <hr class="w-50 mx-auto" style="border-color: #444;">
+        <p>&copy; 2026 PyCommerce. All rights reserved.</p>
+    </footer>
+</body>
+</html>
