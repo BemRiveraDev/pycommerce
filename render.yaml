@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pycommerce
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pycommerce-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+
+databases:
+  - name: pycommerce-db
+    plan: free
+    databaseName: pycommerce
+    user: pycommerce_user
